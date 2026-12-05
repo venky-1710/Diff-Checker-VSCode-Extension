@@ -23,7 +23,7 @@ Prerequisites: Node.js ≥ 22, npm, VS Code.
 
 ```bash
 git clone <this-repo-url>
-cd text-diff-checker
+cd text-diff-check
 npm install
 ```
 
@@ -57,7 +57,7 @@ npm run package   # Builds and produces a .vsix via @vscode/vsce
 Install the resulting VSIX locally with:
 
 ```bash
-code --install-extension text-diff-checker-<version>.vsix
+code --install-extension text-diff-check-<version>.vsix
 ```
 
 ## Publishing to the VS Code Marketplace

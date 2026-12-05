@@ -93,13 +93,13 @@ https://github.com/venky-1710/Diff-Checker-VSCode-Extension/actions
 6. **Verify it actually went live** — don't just trust a green checkmark:
    - GitHub Actions run: https://github.com/venky-1710/Diff-Checker-VSCode-Extension/actions
    - Marketplace page (hard-refresh, it can take a few minutes to index a fresh publish):
-     https://marketplace.visualstudio.com/items?itemName=venky-1710.text-diff-checker
+     https://marketplace.visualstudio.com/items?itemName=venky-1710.text-diff-check
    - Or query the public API directly for the authoritative current version:
      ```bash
      curl -s -X POST "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery" \
        -H "Content-Type: application/json" \
        -H "Accept: application/json;api-version=3.0-preview.1" \
-       -d '{"filters":[{"criteria":[{"filterType":7,"value":"venky-1710.text-diff-checker"}]}],"flags":914}' \
+       -d '{"filters":[{"criteria":[{"filterType":7,"value":"venky-1710.text-diff-check"}]}],"flags":914}' \
        | grep -o '"version":"[^"]*"'
      ```
 
@@ -108,11 +108,11 @@ https://github.com/venky-1710/Diff-Checker-VSCode-Extension/actions
 ## 5. Installing / updating as a user
 
 - From the Marketplace: search "Text Diff Checker" in VS Code's Extensions view, or
-  https://marketplace.visualstudio.com/items?itemName=venky-1710.text-diff-checker → **Install**.
+  https://marketplace.visualstudio.com/items?itemName=venky-1710.text-diff-check → **Install**.
 - From a local VSIX (e.g. to test a build before release):
   ```bash
   npm run package
-  code --install-extension text-diff-checker-<version>.vsix
+  code --install-extension text-diff-check-<version>.vsix
   ```
 
 ---
