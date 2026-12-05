@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "outDir": "dist/extension",
+    "rootDir": ".",
+    "types": ["node", "vscode", "mocha"]
+  },
+  "include": [
+    "src/extension/**/*.ts",
+    "src/services/**/*.ts",
+    "src/shared/**/*.ts",
+    "tests/integration/**/*.ts"
+  ]
+}

@@ -1,0 +1,58 @@
+name: Publish to VS Code Marketplace
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm run test:unit
+
+      - name: Build (webview + extension)
+        run: npm run build
+
+      - name: Integration tests
+        run: xvfb-run -a npm run test:integration
+
+      - name: Package VSIX
+        run: npx @vscode/vsce package
+
+      - name: Upload VSIX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: text-diff-checker-vsix
+          path: '*.vsix'
+          retention-days: 30
+
+      - name: Publish to VS Code Marketplace (OIDC trusted publishing)
+        run: npx @vscode/vsce publish --packagePath $(ls *.vsix) --oidc
+
+      - name: Report status
+        if: always()
+        run: echo "Publish job finished with status ${{ job.status }}"

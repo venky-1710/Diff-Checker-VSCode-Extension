@@ -1,0 +1,199 @@
+{
+  "name": "text-diff-checker",
+  "displayName": "Text Diff Checker",
+  "description": "Compare two versions of text or files locally — line, word, and character-level diffing with a native VS Code look and feel.",
+  "version": "0.1.2",
+  "publisher": "venky-1710",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=22.0.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "diff",
+    "compare",
+    "text compare",
+    "file compare",
+    "difference"
+  ],
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/venky-1710/text-diff-checker.git"
+  },
+  "activationEvents": [],
+  "main": "./dist/extension/src/extension/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "textDiffChecker-activitybar",
+          "title": "Text Diff Checker",
+          "icon": "media/activitybar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "textDiffChecker-activitybar": [
+        {
+          "id": "textDiffChecker.sidebarView",
+          "name": "Text Diff Checker",
+          "type": "webview",
+          "icon": "media/activitybar-icon.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "textDiffChecker.open",
+        "title": "Text Diff Checker: Open",
+        "category": "Text Diff Checker"
+      },
+      {
+        "command": "textDiffChecker.compareSelectedFiles",
+        "title": "Text Diff Checker: Compare Selected Files",
+        "category": "Text Diff Checker"
+      },
+      {
+        "command": "textDiffChecker.clearComparison",
+        "title": "Text Diff Checker: Clear Comparison",
+        "category": "Text Diff Checker"
+      },
+      {
+        "command": "textDiffChecker.swapText",
+        "title": "Text Diff Checker: Swap Text",
+        "category": "Text Diff Checker"
+      },
+      {
+        "command": "textDiffChecker.exportResults",
+        "title": "Text Diff Checker: Export Results",
+        "category": "Text Diff Checker"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "textDiffChecker.compareSelectedFiles",
+          "when": "listMultiSelection && resourceLangId",
+          "group": "3_compare"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "textDiffChecker.compareSelectedFiles",
+          "group": "3_compare"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "textDiffChecker.open",
+        "key": "ctrl+alt+d",
+        "mac": "cmd+alt+d"
+      }
+    ],
+    "configuration": {
+      "title": "Text Diff Checker",
+      "properties": {
+        "textDiffChecker.ignoreWhitespace": {
+          "type": "boolean",
+          "default": false,
+          "description": "Ignore all whitespace differences during comparison."
+        },
+        "textDiffChecker.ignoreLeadingTrailingSpace": {
+          "type": "boolean",
+          "default": false,
+          "description": "Ignore leading and trailing whitespace on each line."
+        },
+        "textDiffChecker.ignoreEmptyLines": {
+          "type": "boolean",
+          "default": false,
+          "description": "Ignore empty lines during comparison."
+        },
+        "textDiffChecker.caseSensitive": {
+          "type": "boolean",
+          "default": true,
+          "description": "Perform case-sensitive comparison."
+        },
+        "textDiffChecker.showUnchangedLines": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show unchanged lines in the comparison result."
+        },
+        "textDiffChecker.contextLines": {
+          "type": "number",
+          "default": 3,
+          "minimum": 0,
+          "description": "Number of unchanged context lines to show around each change when unchanged lines are collapsed."
+        },
+        "textDiffChecker.defaultComparisonMode": {
+          "type": "string",
+          "enum": [
+            "line",
+            "word",
+            "character"
+          ],
+          "default": "line",
+          "description": "Default comparison granularity."
+        },
+        "textDiffChecker.maxInputSizeKB": {
+          "type": "number",
+          "default": 2048,
+          "minimum": 1,
+          "description": "Maximum size (in KB) for each text input before a performance warning is shown."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+    "dev:webview": "vite build --watch --config vite.config.ts",
+    "build:webview": "vite build --config vite.config.ts",
+    "compile:extension": "tsc -p tsconfig.extension.json",
+    "watch:extension": "tsc -p tsconfig.extension.json --watch",
+    "build": "npm run clean && npm run build:webview && npm run compile:extension",
+    "lint": "eslint \"src/**/*.{ts,tsx}\"",
+    "typecheck": "tsc --noEmit -p tsconfig.extension.json && tsc --noEmit -p tsconfig.webview.json",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
+    "test:integration": "node ./scripts/run-integration-tests.js",
+    "pretest": "npm run build",
+    "test": "npm run test:unit && npm run test:integration",
+    "package": "npm run build && vsce package",
+    "vscode:prepublish": "npm run build"
+  },
+  "dependencies": {
+    "diff": "^5.2.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/diff": "^5.2.3",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.14.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.16.0",
+    "@typescript-eslint/parser": "^7.16.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "@vscode/test-electron": "^2.4.0",
+    "@vscode/vsce": "^4.1.1",
+    "eslint": "^8.57.0",
+    "eslint-plugin-react": "^7.34.3",
+    "eslint-plugin-react-hooks": "^4.6.2",
+    "glob": "^10.4.5",
+    "jsdom": "^24.1.0",
+    "lucide-react": "^0.400.0",
+    "mocha": "^10.4.0",
+    "prettier": "^3.3.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.4.5",
+    "vite": "^5.3.1",
+    "vitest": "^1.6.0"
+  }
+}
