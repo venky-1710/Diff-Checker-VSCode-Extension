@@ -3,7 +3,7 @@ import * as vscode from 'vscode';
 
 suite('Text Diff Checker — Extension Integration', () => {
   test('extension activates', async () => {
-    const extension = vscode.extensions.getExtension('venky-1710.text-diff-checker');
+    const extension = vscode.extensions.getExtension('venky-1710.text-diff-check');
     assert.ok(extension, 'Extension should be found');
     await extension?.activate();
     assert.strictEqual(extension?.isActive, true);

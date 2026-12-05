@@ -1,4 +1,4 @@
-export const EXTENSION_ID = 'text-diff-checker';
+export const EXTENSION_ID = 'text-diff-check';
 
 export const COMMANDS = {
   open: 'textDiffChecker.open',
