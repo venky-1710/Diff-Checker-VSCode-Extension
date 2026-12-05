@@ -2,7 +2,7 @@
   "name": "text-diff-checker",
   "displayName": "Text Diff Checker",
   "description": "Compare two versions of text or files locally — line, word, and character-level diffing with a native VS Code look and feel.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "publisher": "venky-1710",
   "license": "MIT",
   "engines": {
